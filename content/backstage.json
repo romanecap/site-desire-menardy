@@ -3,18 +3,15 @@
   "items": [
     {
       "image": "images/rene-magritte-la-victoire-1939.jpg",
-      "legende": "1939 – René Magritte – La Victoire",
-      "date": "2026-12-07"
+      "legende": "1939 – René Magritte – La Victoire"
     },
     {
       "image": "images/backstage-trajet.webp",
-      "legende": "Trajet : jardin des Tuileries, Paris 1ᵉʳ – 21 rue de Rivoli, Paris 4ᵉ",
-      "date": "2026-12-07"
+      "legende": "Trajet : jardin des Tuileries, Paris 1ᵉʳ – 21 rue de Rivoli, Paris 4ᵉ"
     },
     {
       "image": "images/backstage-coquelicot.webp",
-      "legende": "Le coquelicot est associé au sommeil, aux songes, à l'imaginaire et à l'abandon au monde des rêves.",
-      "date": "2026-12-07"
+      "legende": "Le coquelicot est associé au sommeil, aux songes, à l'imaginaire et à l'abandon au monde des rêves."
     }
   ]
 }
