@@ -2,34 +2,6 @@
   "intro": "Parce qu'un livre ne dévoile pas toujours tout, voici les coulisses d’Une vie rêvée. Vous découvrirez quelques éléments qui prolongent l'histoire au-delà des pages. Autant de petits morceaux de cette aventure que je souhaitais vous dévoiler.",
   "items": [
     {
-      "image": "images/backstage-etagere.webp",
-      "date": "2026-05-03"
-    },
-    {
-      "image": "images/backstage-livre-2.webp",
-      "date": "2026-05-01"
-    },
-    {
-      "image": "images/backstage-livre-3.webp",
-      "date": "2026-04-29"
-    },
-    {
-      "image": "images/backstage-livre-4.webp",
-      "date": "2026-04-27"
-    },
-    {
-      "image": "images/backstage-livre-5.webp",
-      "date": "2026-04-29"
-    },
-    {
-      "image": "images/backstage-livre-6.webp",
-      "date": "2026-05-01"
-    },
-    {
-      "image": "images/backstage-livre-7.webp",
-      "date": "2026-05-03"
-    },
-    {
       "image": "images/backstage-trajet.webp",
       "legende": "Trajet : jardin des Tuileries, Paris 1ᵉʳ – 21 rue de Rivoli, Paris 4ᵉ",
       "date": "2026-12-07"
@@ -45,8 +17,8 @@
       "date": "2026-12-07"
     },
     {
-      "image": "images/backstage-delivering-memories.webp",
-      "legende": "Delivering Memories_1985-2024",
+      "image": "images/rene-magritte-la-victoire-1939.jpg",
+      "legende": "1939 – René Magritte – La Victoire",
       "date": "2026-12-07"
     }
   ]
