@@ -2,6 +2,11 @@
   "intro": "Parce qu'un livre ne dévoile pas toujours tout, voici les coulisses d’Une vie rêvée. Vous découvrirez quelques éléments qui prolongent l'histoire au-delà des pages. Autant de petits morceaux de cette aventure que je souhaitais vous dévoiler.",
   "items": [
     {
+      "image": "images/1997-08-30-ritz-paris-diana-spencer-princesse-de-galles.jpg",
+      "legende": "1997-08-30 – Ritz Paris – Diana Spencer, princesse de Galles",
+      "date": "2026-12-07"
+    },
+    {
       "image": "images/1984-depeche-mode-some-great-reward-somebody.jpg",
       "legende": "1984 – Depeche Mode – Some Great Rewards – Somebody",
       "date": "2026-12-07"
@@ -22,8 +27,8 @@
       "date": "2026-12-07"
     },
     {
-      "image": "images/1997-08-30-ritz-paris-diana-spencer-princesse-de-galles.jpg",
-      "legende": "1997-08-30 – Ritz Paris – Diana Spencer, princesse de Galles",
+      "image": "images/2009-06-07-roland-garros-roger-federer-andre-agassi.jpg",
+      "legende": "2009-06-07 – Roland-Garros – Roger Federer & Andre Agassi",
       "date": "2026-12-07"
     }
   ]
