@@ -2,6 +2,11 @@
   "intro": "Parce qu'un livre ne dévoile pas toujours tout, voici les coulisses d’Une vie rêvée. Vous découvrirez quelques éléments qui prolongent l'histoire au-delà des pages. Autant de petits morceaux de cette aventure que je souhaitais vous dévoiler.",
   "items": [
     {
+      "image": "images/2025-01-28-la-nouvelle-republique-daniel-colling.jpg",
+      "legende": "2025-01-28 – La Nouvelle République",
+      "date": "2026-12-07"
+    },
+    {
       "image": "images/2009-06-07-roland-garros-roger-federer-andre-agassi.jpg",
       "legende": "2009-06-07 – Roland-Garros – Roger Federer & Andre Agassi",
       "date": "2026-12-07"
@@ -29,11 +34,6 @@
     {
       "image": "images/backstage-coquelicot.webp",
       "legende": "Le coquelicot est associé au sommeil, aux songes, à l'imaginaire et à l'abandon au monde des rêves.",
-      "date": "2026-12-07"
-    },
-    {
-      "image": "images/2025-01-28-la-nouvelle-republique-daniel-colling.jpg",
-      "legende": "2025-01-28 – La Nouvelle République",
       "date": "2026-12-07"
     }
   ]
