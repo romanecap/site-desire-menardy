@@ -2,6 +2,11 @@
   "intro": "Parce qu'un livre ne dévoile pas toujours tout, voici les coulisses d’Une vie rêvée. Vous découvrirez quelques éléments qui prolongent l'histoire au-delà des pages. Autant de petits morceaux de cette aventure que je souhaitais vous dévoiler.",
   "items": [
     {
+      "image": "images/rene-magritte-la-victoire-1939.jpg",
+      "legende": "1939 – René Magritte – La Victoire",
+      "date": "2026-12-07"
+    },
+    {
       "image": "images/backstage-trajet.webp",
       "legende": "Trajet : jardin des Tuileries, Paris 1ᵉʳ – 21 rue de Rivoli, Paris 4ᵉ",
       "date": "2026-12-07"
@@ -14,11 +19,6 @@
     {
       "image": "images/backstage-coquelicot.webp",
       "legende": "Le coquelicot est associé au sommeil, aux songes, à l'imaginaire et à l'abandon au monde des rêves.",
-      "date": "2026-12-07"
-    },
-    {
-      "image": "images/rene-magritte-la-victoire-1939.jpg",
-      "legende": "1939 – René Magritte – La Victoire",
       "date": "2026-12-07"
     }
   ]
