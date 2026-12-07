@@ -2,6 +2,11 @@
   "intro": "Parce qu'un livre ne dévoile pas toujours tout, voici les coulisses d’Une vie rêvée. Vous découvrirez quelques éléments qui prolongent l'histoire au-delà des pages. Autant de petits morceaux de cette aventure que je souhaitais vous dévoiler.",
   "items": [
     {
+      "image": "images/faq.jpg",
+      "legende": "https://www.youtube.com/watch?v=njIJXyMY88Y",
+      "date": "2026-12-07"
+    },
+    {
       "image": "images/2025-01-28-la-nouvelle-republique-daniel-colling.jpg",
       "legende": "2025-01-28 – La Nouvelle République",
       "date": "2026-12-07"
