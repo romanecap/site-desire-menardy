@@ -22,7 +22,7 @@ chargerContenu().then(d => {
   document.title = `${P.titre} · ${A.nom}`;
   document.getElementById('site').innerHTML = nav(d, false) + `
   <main>
-    ${enTete({lab: `Le prochain roman de ${esc(A.nom)}`, titre: `<em>${esc(P.titre)}</em>`, sous: P.annee ? `Sortie prévue en ${esc(P.annee)}` : ''})}
+    ${enTete({lab: `Le prochain roman de ${esc(A.nom)}`, titre: `<em>${esc(P.titre)}</em>`, sous: esc(reglable(P.sortie, P.annee ? `Sortie prévue en ${P.annee}` : ''))})}
     <section class="rubrique ciel"><div class="astres" aria-hidden="true"></div><span class="filante" aria-hidden="true"></span><div class="w">
       <div class="etoile-page">
         ${P.image ? `<img src="${img(P.image)}" data-loupe alt="${esc(P.titre)}">` : '<span></span>'}
@@ -33,6 +33,7 @@ chargerContenu().then(d => {
         </div>
       </div>
     </div></section>
+    ${blocsLibres(P.blocs) ? `<section class="rubrique r-doux"><div class="w">${blocsLibres(P.blocs)}</div></section>` : ''}
   </main>` + pied(d);
   finaliser();
   if (window.PRERENDU) return;

@@ -19,6 +19,39 @@ content:
     path: content/dedicaces.json
     format: json
     fields:
+    - name: sousTitre
+      label: Phrase sous le titre (page Rencontres)
+      type: string
+      description: Videz le champ pour ne rien afficher.
+    - name: messageVide
+      label: Message quand aucune rencontre n'est prévue
+      type: string
+    - name: blocs
+      label: Photos, vidéos et textes (page Rencontres)
+      description: Des blocs libres affichés sous la prochaine rencontre. Chaque bloc peut avoir un titre, un texte, des photos et une vidéo YouTube.
+      type: object
+      list: true
+      fields:
+      - name: titre
+        label: Titre (facultatif)
+        type: string
+      - name: texte
+        label: Texte (facultatif)
+        type: text
+        description: Laissez une ligne vide entre deux paragraphes.
+      - name: photos
+        label: Photos (facultatif)
+        type: image
+        options:
+          multiple: true
+        description: Vous pouvez en choisir plusieurs d'un coup. Un clic sur une photo l'ouvre en grand.
+      - name: legende
+        label: Légende des photos (facultatif)
+        type: string
+      - name: video
+        label: Vidéo YouTube (facultatif)
+        type: string
+        description: 'Sur YouTube, cliquez sur « Partager », copiez le lien (https://youtu.be/…) et collez-le ici.'
     - name: items
       label: Dates
       type: object
@@ -52,6 +85,10 @@ content:
     path: content/articles.json
     format: json
     fields:
+    - name: sousTitre
+      label: Phrase sous le titre (page Blog)
+      type: string
+      description: Videz le champ pour ne rien afficher.
     - name: items
       label: Articles
       type: object
@@ -270,7 +307,7 @@ content:
         type: image
   - name: backstage
     label: Backstage (coulisses)
-    description: Galerie de photos sur la page du livre. Un clic sur une photo l'ouvre en grand.
+    description: 'La page Backstage, de haut en bas : le texte d''introduction et vos blocs libres, puis le croquis à explorer, puis les secrets du roman (cartes à retourner).'
     type: file
     path: content/backstage.json
     format: json
@@ -278,15 +315,41 @@ content:
     - name: intro
       label: Texte d'introduction
       type: text
+    - name: blocs
+      label: Photos, vidéos et textes (au-dessus du croquis)
+      description: Des blocs libres, qui ne vont pas dans les secrets du roman. Chaque bloc peut avoir un titre, un texte, des photos et une vidéo YouTube.
+      type: object
+      list: true
+      fields:
+      - name: titre
+        label: Titre (facultatif)
+        type: string
+      - name: texte
+        label: Texte (facultatif)
+        type: text
+        description: Laissez une ligne vide entre deux paragraphes.
+      - name: photos
+        label: Photos (facultatif)
+        type: image
+        options:
+          multiple: true
+        description: Vous pouvez en choisir plusieurs d'un coup. Un clic sur une photo l'ouvre en grand.
+      - name: legende
+        label: Légende des photos (facultatif)
+        type: string
+      - name: video
+        label: Vidéo YouTube (facultatif)
+        type: string
+        description: 'Sur YouTube, cliquez sur « Partager », copiez le lien (https://youtu.be/…) et collez-le ici.'
     - name: items
-      label: Photos
+      label: Les secrets du roman (cartes à retourner)
       type: object
       list: true
       fields:
       - name: image
-        label: Photo
+        label: Photo (facultatif)
         type: image
-        required: true
+        description: Sans photo, la carte affiche seulement le texte.
       - name: legende
         label: Légende (facultatif)
         type: text
@@ -467,9 +530,10 @@ content:
     - name: titre
       label: Titre (vide = rubrique masquée)
       type: string
-    - name: annee
-      label: Année de sortie
+    - name: sortie
+      label: Phrase sous le titre
       type: string
+      description: 'Par exemple : Sortie prévue en 2027. Videz le champ pour ne rien afficher.'
     - name: image
       label: Image (couverture ou visuel)
       type: image
@@ -480,6 +544,32 @@ content:
     - name: texte
       label: Texte
       type: text
+    - name: blocs
+      label: Photos, vidéos et textes
+      description: Des blocs libres affichés en bas de la page Mon Étoile. Chaque bloc peut avoir un titre, un texte, des photos et une vidéo YouTube.
+      type: object
+      list: true
+      fields:
+      - name: titre
+        label: Titre (facultatif)
+        type: string
+      - name: texte
+        label: Texte (facultatif)
+        type: text
+        description: Laissez une ligne vide entre deux paragraphes.
+      - name: photos
+        label: Photos (facultatif)
+        type: image
+        options:
+          multiple: true
+        description: Vous pouvez en choisir plusieurs d'un coup. Un clic sur une photo l'ouvre en grand.
+      - name: legende
+        label: Légende des photos (facultatif)
+        type: string
+      - name: video
+        label: Vidéo YouTube (facultatif)
+        type: string
+        description: 'Sur YouTube, cliquez sur « Partager », copiez le lien (https://youtu.be/…) et collez-le ici.'
 - name: auteur
   label: 👤 L'auteur & ses textes
   type: group

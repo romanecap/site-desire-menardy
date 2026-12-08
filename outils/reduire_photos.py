@@ -30,8 +30,14 @@ for nom in sorted(os.listdir(DOSSIER)):
         nouveau = base + '.jpg'
         im.convert('RGB').save(os.path.join(DOSSIER, nouveau), quality=82, optimize=True, progressive=True)
         os.remove(chemin); renommees['images/' + nom] = 'images/' + nouveau
-    elif ext == '.png' and im.mode in ('RGBA', 'LA', 'P'):
-        im.save(chemin, optimize=True)
+    elif ext == '.png':
+        transparente = im.mode in ('RGBA', 'LA', 'P') and im.convert('RGBA').getextrema()[3][0] < 255
+        if transparente:                                    # un logo ou un dessin détouré : on garde le PNG
+            im.save(chemin, optimize=True)
+        else:                                               # une photo ou une capture d'écran : bien plus légère en JPG
+            nouveau = base + '.jpg'
+            im.convert('RGB').save(os.path.join(DOSSIER, nouveau), quality=82, optimize=True, progressive=True)
+            os.remove(chemin); renommees['images/' + nom] = 'images/' + nouveau
     elif ext == '.webp':
         im.save(chemin, 'WEBP', quality=82)
     else:

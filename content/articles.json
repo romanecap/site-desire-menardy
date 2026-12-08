@@ -1,4 +1,5 @@
 {
+  "sousTitre": "Rencontres, dédicaces et nouvelles du livre.",
   "items": [
     {
       "titre": "Une vie rêvée dans La Nouvelle République",
@@ -15,13 +16,13 @@
       "date": "2026-10-24",
       "resume": "Rencontre et dédicaces à l'Espace Culturel E.Leclerc",
       "photos": [
-        "images/2026-10-17-instagram.png",
+        "images/2026-10-17-instagram.jpg",
         "images/2026-10-24-1.jpg",
         "images/2026-10-24-2.jpg",
         "images/2026-10-24-3.jpg",
         "images/2026-10-24-4.jpg",
         "images/2026-10-24-5.jpg",
-        "images/2026-10-24-6.png",
+        "images/2026-10-24-6.jpg",
         "images/2026-10-24-7.jpg"
       ],
       "texte": "Je tiens à remercier toute l’équipe de l'Espace Culturel E.Leclerc de La Ville-aux-Dames pour son accueil lors de ma séance de dédicaces du samedi 24 octobre 2026. Cette première expérience fut un réel plaisir !"
@@ -31,7 +32,7 @@
       "date": "2026-11-28",
       "resume": "Rencontre et dédicaces au Super U",
       "photos": [
-        "images/2026-11-26-instagram.png",
+        "images/2026-11-26-instagram.jpg",
         "images/2026-11-28-1.jpg",
         "images/2026-11-28-2.jpg",
         "images/2026-11-28-3.jpg",

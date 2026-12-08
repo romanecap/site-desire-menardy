@@ -76,7 +76,7 @@ chargerContenu().then(d => {
     <div class="teaser-etoile">
       ${d.prochain.image ? `<a href="mon-etoile.html"><img src="${img(d.prochain.image)}" alt="${esc(d.prochain.titre)}"></a>` : ''}
       <div><div class="lab">Prochainement</div><h2><em>${esc(d.prochain.titre)}</em></h2>
-        ${d.prochain.annee ? `<p class="bientot">Sortie prévue en ${esc(d.prochain.annee)}</p>` : ''}
+        ${(x => x ? `<p class="bientot">${esc(x)}</p>` : '')(reglable(d.prochain.sortie, d.prochain.annee ? `Sortie prévue en ${d.prochain.annee}` : ''))}
         <p>${esc(d.prochain.texte)}</p>
         <a class="btn btn-blanc" href="mon-etoile.html">Découvrir le livre</a></div>
     </div></div></section>` : ''}

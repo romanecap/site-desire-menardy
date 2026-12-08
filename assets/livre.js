@@ -14,7 +14,7 @@ function afficherLivre(vue) {
   chargerContenu().then(d => {
     const L = d.livre, A = d.auteur;
     const prefacier = (L.prefaceAuteur || '').split(',')[0];
-    const photos = (d.backstage || []).filter(x => x.image);
+    const photos = (d.backstage || []).filter(x => x.image || x.legende);
     const questions = (d.faq || []).filter(x => x.question);
     const titreVue = SOUS_PAGES.find(s => s[0] === vue)[1];
     document.title = vue === 'histoire' ? `${L.titre} · ${A.nom}` : `${titreVue} · ${L.titre} · ${A.nom}`;
@@ -79,8 +79,10 @@ function afficherLivre(vue) {
         const datees = photos.filter(x => x.date && !x.legende).sort((a, b) => a.date.localeCompare(b.date));
         const secrets = photos.filter(x => !(x.date && !x.legende));
         const sortie = (L.parution || '').toLowerCase();
-        return (datees.length ? bloc('r-doux', 'Coulisses', 'Backstage', 'Avant la sortie', `
-          ${d.backstage_intro ? `<p class="intro-rub">${esc(d.backstage_intro)}</p>` : ''}
+        const libres = blocsLibres((d.backstage_page || {}).blocs);
+        return (libres || d.backstage_intro ? bloc('', 'Coulisses', 'Backstage', 'Les coulisses du roman', `
+          ${d.backstage_intro ? `<p class="intro-rub">${esc(d.backstage_intro)}</p>` : ''}${libres}`) : '')
+        + (datees.length ? bloc('r-doux', 'Coulisses', 'Backstage', 'Avant la sortie', `
           <div class="rebours">${datees.map((x, i) => `
             <figure><img src="${img(x.image)}" data-loupe alt="" loading="lazy">
               <figcaption><span class="n">${String(i + 1).padStart(2, '0')}</span><time>${dateFr(x.date)}</time></figcaption></figure>`).join('')}</div>
@@ -99,14 +101,14 @@ function afficherLivre(vue) {
           <p class="intro-rub">${secrets.length} indices cachés dans le livre. Touchez une carte pour révéler son secret.</p>
           <div class="indices">${secrets.map((x, i) => `
             <button class="indice" type="button" aria-expanded="false" aria-label="Révéler le secret n° ${i + 1}">
-              <span class="i-face i-avant">
-                <img src="${img(x.image)}" alt="" loading="lazy">
+              <span class="i-face i-avant${x.image ? '' : ' sans-photo'}">
+                ${x.image ? `<img src="${img(x.image)}" alt="" loading="lazy">` : ''}
                 <span class="i-voile"><span class="i-num">${String(i + 1).padStart(2, '0')}</span><span class="i-txt">Révéler le secret</span></span>
               </span>
               <span class="i-face i-arriere">
-                <span class="i-photo" data-loupe="${img(x.image)}"><img src="${img(x.image)}" alt="" loading="lazy"><span class="i-num">${String(i + 1).padStart(2, '0')}</span></span>
+                ${x.image ? `<span class="i-photo" data-loupe="${img(x.image)}"><img src="${img(x.image)}" alt="" loading="lazy"><span class="i-num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="i-num i-num-seul">${String(i + 1).padStart(2, '0')}</span>`}
                 <span class="i-legende">${esc(x.legende)}</span>
-                <span class="i-voir" data-loupe="${img(x.image)}">Voir l'image en grand ↗</span>
+                ${x.image ? `<span class="i-voir" data-loupe="${img(x.image)}">Voir l'image en grand ↗</span>` : ''}
               </span>
             </button>`).join('')}</div>
           <p class="indices-tout"><button type="button" class="btn btn-ligne" data-tout>Tout révéler</button></p>`) : '');

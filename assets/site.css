@@ -811,3 +811,31 @@ footer .liens-bas{display:flex;gap:22px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.ouv-img,.vers-reveal .v{animation:none!important;opacity:1!important}}
 .vide{display:none!important}
+
+/* ===== Contenus libres (texte, photos, vidéo) : Rencontres, Mon Étoile, Backstage ===== */
+.libres{display:grid;gap:72px;max-width:860px;margin:0 auto;text-align:left}
+.intro-rub + .libres{margin-top:8px}
+.libre h3{font-family:var(--titre);font-weight:500;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;margin:0 0 18px;text-align:center}
+.libre-txt{max-width:680px;margin:0 auto;font-size:1.08rem;line-height:1.75}
+.libre-txt p + p{margin-top:1em}
+.libre-txt + .libre-photos,.libre-txt + .video,.libre-photos + .video{margin-top:32px}
+.libre-photos{display:grid;gap:14px;margin:0}
+.libre-photos.n2{grid-template-columns:1fr 1fr}
+.libre-photos.n3{grid-template-columns:repeat(3,1fr)}
+.libre-photos img{width:100%;display:block;cursor:zoom-in;box-shadow:0 26px 50px -30px rgba(0,0,0,.5)}
+.libre-photos.n1 img{max-height:620px;object-fit:contain;background:var(--doux)}
+.libre-photos:not(.n1) img{aspect-ratio:4/3;object-fit:cover}
+.libre-photos figcaption{grid-column:1/-1;text-align:center;color:var(--gris);font-size:.95rem;font-style:italic;margin-top:4px}
+.r-bleu .libre-photos figcaption{color:var(--bleu-clair)}
+.video{position:relative;aspect-ratio:16/9;background:var(--bleu);box-shadow:0 30px 60px -32px rgba(0,0,0,.6)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-lire{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;color:#fff;font:inherit;padding:20px;background:radial-gradient(circle at 50% 45%,#2c5470,var(--bleu) 70%)}
+.video-play{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--rouge);font-size:1.6rem;padding-left:5px;transition:transform .25s}
+.video-lire:hover .video-play,.video-lire:focus-visible .video-play{transform:scale(1.1)}
+.video-lire b{font-family:var(--titre);font-weight:500;font-size:1.5rem}
+.video-lire small{font-size:.8rem;opacity:.85;max-width:360px;text-align:center}
+@media(max-width:640px){.libres{gap:56px}.libre-photos.n3{grid-template-columns:1fr 1fr}.video-play{width:60px;height:60px}.video-lire b{font-size:1.25rem}}
+
+/* Carte secrète sans photo */
+.i-avant.sans-photo{background:var(--bleu)}
+.i-num-seul{display:block;margin:26px 22px 0;color:var(--rouge)}

@@ -16,6 +16,7 @@ for (const f of fs.readdirSync(path.join(R, 'content')).filter(f => f.endsWith('
   const k = f.slice(0, -5);
   data[k] = j && j.items ? j.items : j;
   if (j && j.intro) data[k + '_intro'] = j.intro;
+  if (j && j.items) data[k + '_page'] = Object.fromEntries(Object.entries(j).filter(([c]) => c !== 'items'));
 }
 const secours = 'window.SECOURS = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';\n';
 fs.writeFileSync(path.join(R, 'assets', 'secours.js'), secours);

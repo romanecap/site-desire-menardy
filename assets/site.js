@@ -7,8 +7,8 @@ const LISTES = ['musique','personnages','lieux','sources','poesie','faq','backst
 async function chargerContenu(){
   const d = {};
   await Promise.all(PARTIES.map(async k => {
-    try { const r = await fetch(`content/${k}.json`, {cache:'no-cache'}); if (!r.ok) throw 0; const j = await r.json(); d[k] = j.items ?? j; if (j.intro) d[k + '_intro'] = j.intro; }
-    catch { d[k] = (window.SECOURS && SECOURS[k]) ?? (LISTES.includes(k) ? [] : {}); if (window.SECOURS && SECOURS[k + '_intro']) d[k + '_intro'] = SECOURS[k + '_intro']; }
+    try { const r = await fetch(`content/${k}.json`, {cache:'no-cache'}); if (!r.ok) throw 0; const j = await r.json(); d[k] = j.items ?? j; if (j.intro) d[k + '_intro'] = j.intro; if (j.items) d[k + '_page'] = j; }
+    catch { d[k] = (window.SECOURS && SECOURS[k]) ?? (LISTES.includes(k) ? [] : {}); if (window.SECOURS && SECOURS[k + '_intro']) d[k + '_intro'] = SECOURS[k + '_intro']; if (window.SECOURS && SECOURS[k + '_page']) d[k + '_page'] = SECOURS[k + '_page']; }
   }));
   const auj = new Date().toISOString().slice(0,10);
   window.DONNEES_REGLAGES = d.reglages || {};
@@ -23,6 +23,25 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const paras = s => String(s||'').trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
 const url = u => /^(https?:|mailto:|tel:)/i.test(u||'') ? esc(u) : (u ? 'https://' + esc(u) : '');
 const ext = u => /^(mailto:|tel:)/i.test(u||'') ? '' : ' target="_blank" rel="noopener"';
+// Texte modifiable dans l'interface : absent = texte par défaut ; vidé = rien
+const reglable = (v, defaut) => v === undefined || v === null ? defaut : v;
+
+// Contenus libres (texte, photos, vidéo YouTube), sur les pages Rencontres, Mon Étoile et Backstage
+const idYoutube = u => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/) || [])[1];
+function blocsLibres(blocs){
+  blocs = (blocs || []).filter(b => b && (b.titre || b.texte || (b.photos || []).length || b.video));
+  if (!blocs.length) return '';
+  return `<div class="libres">${blocs.map(b => {
+    const photos = [].concat(b.photos || []).filter(Boolean), yt = idYoutube(b.video);
+    return `<article class="libre">
+      ${b.titre ? `<h3>${esc(b.titre)}</h3>` : ''}
+      ${b.texte ? `<div class="libre-txt">${paras(b.texte)}</div>` : ''}
+      ${photos.length ? `<figure class="libre-photos n${Math.min(photos.length, 3)}">${photos.map(p => `<img src="${img(p)}" data-loupe alt="${esc(b.legende || b.titre || '')}" loading="lazy">`).join('')}${b.legende ? `<figcaption>${esc(b.legende)}</figcaption>` : ''}</figure>` : ''}
+      ${yt ? `<div class="video" data-yt="${yt}"><button type="button" class="video-lire"><span class="video-play" aria-hidden="true">▶</span><b>Regarder la vidéo</b><small>Lecture sur YouTube. En cliquant, vous acceptez les cookies de YouTube.</small></button></div>`
+        : b.video ? `<p><a class="btn btn-ligne" href="${url(b.video)}" target="_blank" rel="noopener">Voir la vidéo</a></p>` : ''}
+    </article>`; }).join('')}</div>`;
+}
+
 const img = p => esc(String(p||'').replace(/^\//,''));
 // En ligne, chaque article a sa page toute prête ; ailleurs (aperçu, ordinateur) on passe par article.html
 const lienArticle = id => window.PAGES_PRETES ? `article-${id}.html` : `article.html?a=${id}`;
@@ -56,7 +75,7 @@ const plan = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURI
 function blocRencontres(d, sansPassees){
   const R = d.aVenir[0];
   const passees = d.passees.map(p => { const x = jd(p.date); return `<div class="carte-date"><div class="d"><b>${x.n}</b><small>${MOIS_COURT[MOIS.indexOf(x.m)]}</small></div><div class="t"><b>${esc(p.lieu)}</b><br>${esc(p.ville)} · ${x.a}</div>${p.affiche ? `<img src="${img(p.affiche)}" data-loupe alt="Affiche">` : ''}</div>`; }).join('');
-  if (!R) return sansPassees ? '<p class="intro-rub" style="color:var(--bleu-clair)">Aucune rencontre prévue pour le moment. Revenez bientôt !</p>' : `<div style="max-width:520px;margin:auto"><div class="passe-titre">Les rencontres passées</div>${passees}</div>`;
+  if (!R) return sansPassees ? (x => x ? `<p class="intro-rub" style="color:var(--bleu-clair)">${esc(x)}</p>` : '')(reglable((d.dedicaces_page || {}).messageVide, 'Aucune rencontre prévue pour le moment. Revenez bientôt !')) : `<div style="max-width:520px;margin:auto"><div class="passe-titre">Les rencontres passées</div>${passees}</div>`;
   const x = jd(R.date);
   const troisieme = (!sansPassees && passees) || (sansPassees && d.aVenir.length > 1);
   return `<div class="compo${troisieme ? '' : ' deux'}">
@@ -131,7 +150,15 @@ function pied(d){
   <div class="loupe" id="loupe"><button aria-label="Fermer">✕</button><img alt=""></div>`;
 }
 
+// Typographie française : espace insécable après « et avant » : ; ! ?
+const typo = t => t.replace(/«[ \u00a0\u202f]*/g, '«\u00a0').replace(/[ \u00a0\u202f]*»/g, '\u00a0»').replace(/ +([:;!?])(?=\s|$|[»)])/g, '\u00a0$1');
 function finaliser(){
+  // Espaces insécables dans tous les textes de la page
+  const racine = document.getElementById('site');
+  if (racine && document.createTreeWalker) {
+    const w = document.createTreeWalker(racine, 4); let n;
+    while ((n = w.nextNode())) if (/[«»:;!?]/.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = typo(n.nodeValue);
+  }
   // Les mots en filigrane trop longs sont un peu plus petits pour rester dans l'écran
   document.querySelectorAll('.rubrique[data-mot]').forEach(s => { if (s.dataset.mot.length > 8) s.dataset.long = ''; });
   // Compte à rebours : calculé au moment de la visite
@@ -151,6 +178,10 @@ function finaliser(){
     document.body.appendChild(s);
   }
   if (window.PRERENDU) return; // préparation des pages par Netlify : pas d'interactions à brancher
+  // Vidéos YouTube : rien n'est chargé (ni cookie) avant le clic du visiteur
+  document.querySelectorAll('.video[data-yt]').forEach(v => v.querySelector('button').addEventListener('click', () => {
+    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  }));
   // Visionneuse plein écran
   const l = document.getElementById('loupe');
   document.addEventListener('click', e => { const t = e.target.closest('[data-loupe]'); if (t){ l.querySelector('img').src = t.dataset.loupe || t.src; l.classList.add('on'); } });

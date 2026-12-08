@@ -22,7 +22,7 @@ chargerContenu().then(d => {
   document.title = `Blog · ${A.nom}`;
   document.getElementById('site').innerHTML = nav(d, false) + `
   <main>
-    ${enTete({lab: esc(A.nom), titre: 'Le blog', sous: 'Rencontres, dédicaces et nouvelles du livre.'})}
+    ${enTete({lab: esc(A.nom), titre: 'Le blog', sous: esc(reglable((d.articles_page || {}).sousTitre, 'Rencontres, dédicaces et nouvelles du livre.'))})}
     <section class="rubrique r-doux"><div class="w">
       ${blocBlog(d, 0, 2)}
     </div></section>
