@@ -6,7 +6,7 @@
       "ville": "Paris 4ᵉ",
       "lat": 48.8556,
       "lon": 2.3588,
-      "texte": "L'adresse du cabinet de Madame Élisabeth Ngimpi, psychologue.",
+      "texte": "L'adresse du cabinet de madame Élisabeth Ngimpi, psychologue.",
       "sources": [
         {
           "titre": "21 rue de Rivoli, Paris 4ᵉ — l'immeuble",
@@ -27,8 +27,7 @@
       "ville": "Paris 1ᵉʳ",
       "lat": 48.8634,
       "lon": 2.3275,
-      "texte": "Le point de départ du trajet jusqu'au 21 rue de Rivoli.",
-      "sources": []
+      "texte": "Le point de départ du trajet jusqu'au 21 rue de Rivoli."
     },
     {
       "nom": "Ritz Paris",
