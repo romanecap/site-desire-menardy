@@ -40,6 +40,7 @@ chargerContenu().then(d => {
     <dl>
       <dt>Hébergeur</dt><dd>${v(M.hebergeurNom)}</dd>
       <dt>Adresse</dt><dd>${v(M.hebergeurAdresse)}</dd>
+      ${M.hebergeurTel ? `<dt>Téléphone</dt><dd>${v(M.hebergeurTel)}</dd>` : ''}
       ${M.hebergeurSite ? `<dt>Site</dt><dd><a class="lien" href="${url(M.hebergeurSite)}" target="_blank" rel="noopener">${esc(M.hebergeurSite.replace(/^https?:\/\//, ''))}</a></dd>` : ''}
     </dl>
 
@@ -52,6 +53,8 @@ chargerContenu().then(d => {
       ? `<p>Ce site ne comporte ni formulaire ni compte, et ne dépose aucun cookie.</p>
     <p><b>Mesure d'audience.</b> Le site utilise GoatCounter pour compter les visites de façon anonyme : aucun cookie n'est déposé et aucune donnée ne permet de vous identifier ou de vous suivre d'un site à l'autre. Conformément aux recommandations de la CNIL, cet outil est dispensé de consentement.</p>`
       : `<p>Ce site ne comporte ni formulaire, ni compte, ni outil de mesure d'audience, et ne dépose aucun cookie.</p>`}
+    <p><b>Hébergement.</b> Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs dans ses journaux techniques, pour assurer la sécurité du service. Ces données sont traitées aux États-Unis par GitHub, Inc. (groupe Microsoft), adhérent au cadre de protection des données UE–États-Unis (Data Privacy Framework).</p>
+    <p><b>Vidéos.</b> Les vidéos YouTube ne se chargent que si vous cliquez dessus, via le mode « confidentialité renforcée ». YouTube (Google) peut alors déposer des cookies, selon sa propre politique de confidentialité.</p>
     <p>Si vous écrivez à l'auteur par e-mail, votre adresse et votre message servent uniquement à vous répondre. Ils ne sont ni vendus, ni transmis à des tiers. Vous pouvez demander à tout moment leur suppression en écrivant à l'adresse de contact ci-dessus.</p>
     <p>Les polices de caractères sont hébergées directement sur ce site : aucune donnée n'est transmise à un service tiers lors de votre visite.</p>
     <p>Vous pouvez adresser une réclamation à la CNIL (cnil.fr) si vous estimez que vos droits ne sont pas respectés.</p>

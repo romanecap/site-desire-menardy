@@ -247,6 +247,10 @@ content:
     - name: prixEbook
       label: Prix ebook
       type: string
+    - name: notePapier
+      label: Petite ligne sous le livre papier
+      type: text
+      description: Les conditions de la commande par e-mail (frais de port, délai de 14 jours pour changer d'avis). Vide = rien d'affiché.
   - name: achats
     label: Où acheter
     description: Écrivez « Ebook » dans l'étiquette pour qu'une boutique se range du côté ebook.
@@ -706,6 +710,9 @@ content:
       type: string
     - name: hebergeurAdresse
       label: Adresse de l'hébergeur
+      type: string
+    - name: hebergeurTel
+      label: Téléphone de l'hébergeur
       type: string
     - name: hebergeurSite
       label: Site de l'hébergeur

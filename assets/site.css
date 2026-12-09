@@ -839,3 +839,6 @@ footer .liens-bas{display:flex;gap:22px}
 /* Carte secrète sans photo */
 .i-avant.sans-photo{background:var(--bleu)}
 .i-num-seul{display:block;margin:26px 22px 0;color:var(--rouge)}
+
+.note-papier{margin-top:16px;font-size:.85rem;line-height:1.5;color:var(--gris);text-align:left}
+.r-bleu .note-papier{color:var(--bleu-clair)}

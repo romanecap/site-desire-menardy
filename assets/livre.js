@@ -28,7 +28,7 @@ function afficherLivre(vue) {
       const ebook = d.achats.filter(a => /ebook/i.test(a.type)), papier = d.achats.filter(a => !/ebook/i.test(a.type));
       return `<section class="rubrique" id="acheter" data-mot="Librairies"><div class="w"><div class="lab">Où le trouver</div><h2>Se procurer le livre</h2><div class="orn"></div>
         <div class="boutique">
-          <div class="format"><div class="prix">${esc(L.prixPapier)}</div><div class="nom">Livre papier</div><div class="liste">${papier.map(bouton).join('')}</div></div>
+          <div class="format"><div class="prix">${esc(L.prixPapier)}</div><div class="nom">Livre papier</div><div class="liste">${papier.map(bouton).join('')}</div>${L.notePapier ? `<p class="note-papier">${esc(L.notePapier)}</p>` : ''}</div>
           <img class="livre-visuel" src="${img(L.couverture)}" alt="">
           <div class="format"><div class="prix">${esc(L.prixEbook)}</div><div class="nom">Ebook</div><div class="liste">${ebook.map(bouton).join('')}</div></div>
         </div></div></section>`;
