@@ -3,6 +3,12 @@
   "blocs": [
     {
       "photos": [
+        "images/2026-05-01-com-promo.jpg"
+      ],
+      "legende": "2026-05-01"
+    },
+    {
+      "photos": [
         "images/2026-04-29-com-promo.jpg"
       ],
       "legende": "2026-04-29"
@@ -30,12 +36,6 @@
         "images/2026-04-21-com-promo.jpg"
       ],
       "legende": "2026-04-21"
-    },
-    {
-      "photos": [
-        "images/2026-05-01-com-promo.jpg"
-      ],
-      "legende": "2026-05-01"
     }
   ],
   "items": [
