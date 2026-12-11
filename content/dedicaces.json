@@ -4,7 +4,11 @@
   "blocs": [
     {
       "titre": "Prochain rendez-vous : dimanche 21 mars 2027 !",
-      "texte": "Je suis heureux de vous annoncer ma participation à mon tout premier salon du livre, qui se tiendra à Azay-le-Rideau. Une grande première pour moi, que j’attends avec beaucoup d’enthousiasme et d’impatience ! Ce sera une nouvelle occasion de vous rencontrer, d’échanger avec vous et de vous faire découvrir mon livre Une vie rêvée. Au plaisir de vous y retrouver !"
+      "texte": "Je suis heureux de vous annoncer ma participation à mon tout premier salon du livre, qui se tiendra à Azay-le-Rideau. Une grande première pour moi, que j’attends avec beaucoup d’enthousiasme et d’impatience ! Ce sera une nouvelle occasion de vous rencontrer, d’échanger avec vous et de vous faire découvrir mon livre Une vie rêvée. Au plaisir de vous y retrouver !",
+      "photos": [
+        "images/2027-03-21-azay-le-rideau-salon-du-livre.png"
+      ],
+      "legende": "2027-03-21"
     }
   ],
   "items": [
