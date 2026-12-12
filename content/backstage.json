@@ -46,19 +46,9 @@
     {
       "texte": "Avant de prendre sa forme définitive, la couverture d'Une vie rêvée a connu plusieurs versions. Voici les différentes maquettes qui ont précédé le résultat final.",
       "photos": [
-        "images/1re-de-couverture-maquette-2.jpg",
-        "images/1re-de-couverture-maquette-1.jpg",
-        "images/1re-de-couverture-maquette-3.jpg",
-        "images/1re-de-couverture-maquette-4.jpg",
-        "images/1re-de-couverture-maquette-5.jpg",
-        "images/1re-de-couverture-maquette-6.jpg",
-        "images/1re-de-couverture-maquette-7.jpg",
-        "images/1re-de-couverture-maquette-8.jpg",
-        "images/1re-de-couverture-maquette-9.jpg",
-        "images/1re-de-couverture-maquette-10.jpg",
-        "images/1re-de-couverture-maquette-11.jpg",
-        "images/1re-de-couverture-maquette-12-1.jpg"
-      ]
+        "images/1re-de-couverture-maquette-1.jpg"
+      ],
+      "legende": "Maquette 1"
     },
     {
       "texte": "« Quand elles sont inspirantes, les citations ont le pouvoir de nous motiver, de nous donner de l’espoir, de la force et de la sagesse. »",
